@@ -10,9 +10,4 @@ function calculateOrderTotal(items) {
 module.exports = {
     calculateOrderTotal
 };
-const testItems = [
-    { product: "Laptop", quantity: 1, price: 799.99 },
-    { product: "Mouse", quantity: 2, price: 29.99 }
-];
 
-console.log(calculateOrderTotal(testItems));
