@@ -179,7 +179,7 @@ Order creation uses database transactions to ensure that the order and its items
 
 ```bash
 git clone https://github.com/Xnrobix/Order-Processing-Automation.git 
-cd order-processing-automation
+cd Order-Processing-Automation
 ```
 
 ### 2. Install dependencies
@@ -244,6 +244,30 @@ The API will be available at:
 
 ```text
 http://localhost:3000
+```
+## Architecture
+
+The following diagram illustrates the order processing workflow and the main application components.
+
+```mermaid
+flowchart TD
+    A[Client / Postman] --> B[Express.js API]
+
+    B --> C{Request type}
+
+    C -->|POST /api/orders| D[Order Validator]
+    D -->|Valid data| E[Order Calculator]
+    E --> F[Order Repository]
+    F --> G[(PostgreSQL Database)]
+    G --> H[HTTP 201 Created]
+
+    C -->|GET requests| F
+    F --> G
+    G --> I[HTTP Response]
+
+    D -->|Invalid data| J[HTTP 400 Bad Request]
+    F -->|Duplicate order| K[HTTP 409 Conflict]
+    F -->|Database error| L[HTTP 500 Internal Server Error]
 ```
 
 ## Project Structure
